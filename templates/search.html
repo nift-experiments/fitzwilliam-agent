@@ -1,0 +1,13 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body>
+@input('templates/partials/header.html')
+<main id="content" class="w">
+  <p class="eyebrow">Search</p><h1>Search the collection</h1><p>Search $[d.c_objects] object records client-side using a static index; no server-side search service is used.</p>
+  <form id="search-form" role="search" action="/search" method="get"><label for="q">Search objects</label><div class="row"><input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. portrait, 1917, paintings"><button>Search</button></div></form>
+  <div id="search-status" class="status" role="status" aria-live="polite">Loading search index…</div><div id="results"></div><nav id="pagination" class="pager" aria-label="Search result pages"></nav>
+  <noscript><p>JavaScript is required for client-side search and pagination in this static experiment.</p></noscript>
+  @content
+</main>
+@input('templates/partials/footer.html')
+<script src="@path('public/assets/agent.js')"></script>
+</body></html>

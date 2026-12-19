@@ -1,0 +1,17 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="detail">
+@input('templates/partials/header.html')
+<main id="content" class="w">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span>$[html_escape(d.f)]</span> / <span>$[html_escape(d.i)]</span></nav>
+  <article>
+    <p class="eyebrow">$[html_escape(d.f)] record</p><h1>$[html_escape(d.t)]</h1>
+    @if(d.desc.size() > 0){@for(x : d.desc){<p>$[html_escape(x)]</p>}} else {<p class="muted">No public description is present in this dataset record.</p>}
+    @if(d.notes.size() > 0){<h2>Notes</h2><ul>@for(n : d.notes){<li>$[html_escape(n)]</li>}</ul>}
+    @if(d.f == "object" || d.f == "image" || d.f == "iiif"){<div class="ph"><strong>Image not reproduced</strong><p>Metadata only; no image binary is redistributed and no remote image or viewer is loaded.</p></div>}
+    @if(d.x.size() > 0){<section class="facts"><h2>Record details</h2><dl>@for(row : d.x){<dt>$[html_escape(row[0])]</dt><dd>@if(row[0] == "Source record" || row[0] == "Manifest reference" || row[0] == "Metadata reference"){<a href="$[attr_escape(row[1])]" rel="nofollow noreferrer">$[html_escape(row[1])]</a>} else {$[html_escape(row[1])]}</dd>}</dl></section>}
+    <section class="lic"><h2>Data and image rights</h2><p>$[html_escape(d.lic)]</p><p>$[html_escape(d.notice)]</p></section>
+    @content
+  </article>
+</main>
+@input('templates/partials/footer.html')
+</body></html>

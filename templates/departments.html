@@ -1,0 +1,6 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body>
+@input('templates/partials/header.html')
+<main id="content" class="w"><p class="eyebrow">Browse</p><h1>Departments</h1><p>Exact department labels recorded in object metadata.</p><ul class="grid">@for(dept : d.departments){<li><a href="$[attr_escape(dept.url)]">$[html_escape(dept.name)]</a></li>}</ul>@content</main>
+@input('templates/partials/footer.html')
+</body></html>

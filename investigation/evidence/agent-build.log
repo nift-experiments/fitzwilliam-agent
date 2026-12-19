@@ -1,0 +1,10 @@
+{
+  "mode": "cold",
+  "seconds": 280.256,
+  "stages": {
+    "validate": 6.254,
+    "nift_build": 272.514,
+    "search_index": 1.486
+  }
+}
+BUILD_ELAPSED 280.33 MAXRSS_KB 1017792

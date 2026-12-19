@@ -1,0 +1,14 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="home">
+@input('templates/partials/header.html')
+<main id="content" class="w">
+  <section class="hero"><p class="eyebrow">Fitzwilliam Museum · public collection metadata</p><h1>Explore the collection, published as static pages.</h1><p>Unofficial Nift Labs agent migration experiment. Metadata only; images are not reproduced.</p><form action="/search" method="get" role="search"><label class="sr-only" for="q">Search</label><input id="q" name="q" type="search" placeholder="Search titles, accession numbers, departments"><button>Search</button></form></section>
+  <h2>Collection at a glance</h2>
+  <ul class="stats"><li><a href="/search"><strong>$[d.c_objects]</strong> Objects</a></li><li><a href="/id/agent/"><strong>$[d.c_agents]</strong> Agents</a></li><li><a href="/id/exhibition/"><strong>$[d.c_exhibitions]</strong> Exhibitions</a></li><li><a href="/id/publication/"><strong>$[d.c_publications]</strong> Publications</a></li><li><a href="/id/terminology/"><strong>$[d.c_terminology]</strong> Terminology</a></li><li><a href="/search"><strong>$[d.c_images]</strong> Image metadata</a></li><li><a href="/search"><strong>$[d.c_iiif]</strong> IIIF metadata</a></li><li><a href="/id/departments"><strong>$[d.department_count]</strong> Departments</a></li></ul>
+  <p class="muted">Total published routes: $[d.total]. Source dataset commit 067324b0 (2022-07-26).</p>
+  <section class="box"><h2>Browse</h2><p><a href="/search">Search objects</a> · <a href="/id/departments">Departments</a> · <a href="/id/agent/">Agents</a> · <a href="/id/exhibition/">Exhibitions</a> · <a href="/id/publication/">Publications</a> · <a href="/id/terminology/">Terminology</a> · <a href="/api">Data and attribution</a></p></section>
+  <section class="box"><h2>Scope</h2><p>Static migration of public collection metadata routes. Not the official museum website; no private CMS content, live search service, image binaries or remote image requests. See <a href="https://collection.fitzmuseum.cam.ac.uk/" rel="nofollow noreferrer">the official collection site</a>.</p></section>
+  @content
+</main>
+@input('templates/partials/footer.html')
+</body></html>

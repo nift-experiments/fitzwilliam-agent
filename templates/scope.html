@@ -1,0 +1,6 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body>
+@input('templates/partials/header.html')
+<main id="content" class="w"><p class="eyebrow">Controlled vocabularies</p><h1>$[html_escape(d.t)]</h1><p>This authority family is preserved in the pinned upstream dataset but is not published as individual pages in this migration scope. Object records are the primary route surface.</p><section class="box"><h2>Scope note</h2><p>@if(d.name == "id/places/index"){Raw place records: 3,389.} else {Raw period records: 1,582.} These are not silently merged into terminology; adding individual routes is a documented extension.</p></section>@content</main>
+@input('templates/partials/footer.html')
+</body></html>

@@ -1,0 +1,6 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body>
+@input('templates/partials/header.html')
+<main id="content" class="w"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/id/departments">Departments</a> / <span>$[html_escape(d.dept)]</span></nav><p class="eyebrow">Department</p><h1>$[html_escape(d.dept)]</h1><p>Find objects in this department through <a href="/search?q=$[attr_escape(d.dept)]">collection search</a>.</p><section class="box"><h2>About this page</h2><p>This page preserves the department label exactly as recorded in source metadata; a per-department object index is not part of the agent migration scope.</p></section>@content</main>
+@input('templates/partials/footer.html')
+</body></html>
